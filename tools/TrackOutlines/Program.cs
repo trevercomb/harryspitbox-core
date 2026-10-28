@@ -8,16 +8,33 @@
 //
 //     dotnet run --project tools/TrackOutlines [-- "Only This Speedway"]   (or -- --roads: just the road courses)
 //     dotnet run --project tools/TrackOutlines -- --check run1.ibt run2.ibt ...
+//     dotnet run --project tools/TrackOutlines -- --reformat     (rewrite the shipped files in the readable layout)
 // Entries are a name (looked up on Nominatim), "Name|search words" when the plain name finds the
 // wrong place, or "Name@lat,lon". --check measures how much of each run's best lap the shipped
 // outline covers (the app uses it at 90%+).
 //
 // The output is a derived database of OpenStreetMap data: © OpenStreetMap contributors, ODbL 1.0.
 using System.Globalization;
+using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using SetupCoach.Core.Analysis;
 using SetupCoach.Core.Tracks;
+
+// --reformat: rewrite the shipped outlines in the readable layout (Pretty, below), no network needed.
+if (args is ["--reformat"])
+{
+    var dir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/HarrysPitBox.Measure/Tracks/Data"));
+    int n = 0;
+    foreach (var f in Directory.EnumerateFiles(dir, "*.json").Where(f => Path.GetFileName(f) != "index.json"))
+    {
+        File.WriteAllText(f, Pretty(JsonNode.Parse(File.ReadAllText(f))!.AsObject()));
+        n++;
+    }
+    Console.WriteLine($"Reformatted {n} outlines in {dir}");
+    return;
+}
 
 if (args is ["--check", ..])
 {
@@ -137,7 +154,7 @@ foreach (var entry in tracks)
         ["name"] = name,
         ["elements"] = ways,
     };
-    File.WriteAllText(Path.Combine(outDir, file), doc.ToJsonString());
+    File.WriteAllText(Path.Combine(outDir, file), Pretty(doc));
     index.RemoveAll(t => t?["name"]?.GetValue<string>() == name);
     index.Add(new JsonObject { ["name"] = name, ["file"] = file, ["lat"] = Math.Round(lat, 5), ["lon"] = Math.Round(lon, 5) });
     var names = ways.Select(w => w?["tags"]?["name"]?.GetValue<string>()).OfType<string>().Distinct().Take(4);
@@ -148,3 +165,35 @@ var sorted = new JsonArray([.. index.OrderBy(t => t!["name"]!.GetValue<string>()
 File.WriteAllText(indexFile, new JsonObject { ["tracks"] = sorted }.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine($"\n{tracks.Length - failed.Count} of {tracks.Length} written to {outDir}");
 if (failed.Count > 0) Console.WriteLine("Missing: " + string.Join(", ", failed));
+
+// An outline as people read it: one key per line, each way's points one per line ({ "lat": 35.35, "lon": -80.68 }), and
+// "©" as itself, not \u00A9. (Fully indented, every lat and lon on its own line, would be about 5 times the size.)
+static string Pretty(JsonObject doc)
+{
+    var plain = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    string J(JsonNode? n) => n?.ToJsonString(plain) ?? "null";
+    var sb = new StringBuilder("{\n");
+    foreach (var (key, value) in doc)
+    {
+        if (key != "elements") { sb.Append($"  {J(JsonValue.Create(key))}: {J(value)},\n"); continue; }
+        sb.Append("  \"elements\": [\n");
+        var ways = value!.AsArray();
+        for (int w = 0; w < ways.Count; w++)
+        {
+            var way = ways[w]!.AsObject();
+            sb.Append("    {\n");
+            sb.Append($"      \"type\": {J(way["type"])},\n");
+            if (way["tags"] is JsonObject tags)
+                sb.Append($"      \"tags\": {{ {string.Join(", ", tags.Select(t => $"{J(JsonValue.Create(t.Key))}: {J(t.Value)}"))} }},\n");
+            sb.Append("      \"geometry\": [\n");
+            var pts = way["geometry"]!.AsArray();
+            for (int i = 0; i < pts.Count; i++)
+                sb.Append($"        {{ \"lat\": {J(pts[i]!["lat"])}, \"lon\": {J(pts[i]!["lon"])} }}{(i + 1 < pts.Count ? "," : "")}\n");
+            sb.Append("      ]\n");
+            sb.Append($"    }}{(w + 1 < ways.Count ? "," : "")}\n");
+        }
+        sb.Append("  ]\n");
+    }
+    var text = sb.ToString();
+    return text.EndsWith(",\n") ? text[..^2] + "\n}\n" : text + "}\n";
+}

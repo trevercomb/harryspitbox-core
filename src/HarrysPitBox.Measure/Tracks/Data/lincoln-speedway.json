@@ -1,1 +1,30 @@
-{"copyright":"\u00A9 OpenStreetMap contributors. Available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/","name":"Lincoln Speedway","elements":[{"type":"way","geometry":[{"lat":39.870052,"lon":-76.994496},{"lat":39.870357,"lon":-76.993863},{"lat":39.870565,"lon":-76.993538},{"lat":39.870772,"lon":-76.993462},{"lat":39.870972,"lon":-76.993517},{"lat":39.871149,"lon":-76.993759},{"lat":39.871197,"lon":-76.994011},{"lat":39.871125,"lon":-76.994494},{"lat":39.870874,"lon":-76.995008},{"lat":39.870537,"lon":-76.995632},{"lat":39.870314,"lon":-76.995915},{"lat":39.870186,"lon":-76.995946},{"lat":39.870014,"lon":-76.995933},{"lat":39.869879,"lon":-76.995808},{"lat":39.869767,"lon":-76.995588},{"lat":39.869791,"lon":-76.99524},{"lat":39.869915,"lon":-76.994855},{"lat":39.870052,"lon":-76.994496}],"tags":{"name":"Lincoln Speedway"}}]}
+{
+  "copyright": "© OpenStreetMap contributors. Available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/",
+  "name": "Lincoln Speedway",
+  "elements": [
+    {
+      "type": "way",
+      "tags": { "name": "Lincoln Speedway" },
+      "geometry": [
+        { "lat": 39.870052, "lon": -76.994496 },
+        { "lat": 39.870357, "lon": -76.993863 },
+        { "lat": 39.870565, "lon": -76.993538 },
+        { "lat": 39.870772, "lon": -76.993462 },
+        { "lat": 39.870972, "lon": -76.993517 },
+        { "lat": 39.871149, "lon": -76.993759 },
+        { "lat": 39.871197, "lon": -76.994011 },
+        { "lat": 39.871125, "lon": -76.994494 },
+        { "lat": 39.870874, "lon": -76.995008 },
+        { "lat": 39.870537, "lon": -76.995632 },
+        { "lat": 39.870314, "lon": -76.995915 },
+        { "lat": 39.870186, "lon": -76.995946 },
+        { "lat": 39.870014, "lon": -76.995933 },
+        { "lat": 39.869879, "lon": -76.995808 },
+        { "lat": 39.869767, "lon": -76.995588 },
+        { "lat": 39.869791, "lon": -76.99524 },
+        { "lat": 39.869915, "lon": -76.994855 },
+        { "lat": 39.870052, "lon": -76.994496 }
+      ]
+    }
+  ]
+}
