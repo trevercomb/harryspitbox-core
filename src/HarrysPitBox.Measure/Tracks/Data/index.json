@@ -1,0 +1,628 @@
+{
+  "tracks": [
+    {
+      "name": "Algarve International Circuit",
+      "file": "algarve-international-circuit.json",
+      "lat": 37.23036,
+      "lon": -8.62735
+    },
+    {
+      "name": "Atlanta Motor Speedway",
+      "file": "atlanta-motor-speedway.json",
+      "lat": 33.38241,
+      "lon": -84.31712
+    },
+    {
+      "name": "Auto Club Speedway",
+      "file": "auto-club-speedway.json",
+      "lat": 34.09349,
+      "lon": -117.49864
+    },
+    {
+      "name": "Autodromo Enzo e Dino Ferrari",
+      "file": "autodromo-enzo-e-dino-ferrari.json",
+      "lat": 44.34099,
+      "lon": 11.7119
+    },
+    {
+      "name": "Autodromo Hermanos Rodriguez",
+      "file": "autodromo-hermanos-rodriguez.json",
+      "lat": 19.40516,
+      "lon": -99.09606
+    },
+    {
+      "name": "Autodromo Jose Carlos Pace",
+      "file": "autodromo-jose-carlos-pace.json",
+      "lat": -23.70182,
+      "lon": -46.69692
+    },
+    {
+      "name": "Autodromo Nazionale Monza",
+      "file": "autodromo-nazionale-monza.json",
+      "lat": 45.61911,
+      "lon": 9.28264
+    },
+    {
+      "name": "Barber Motorsports Park",
+      "file": "barber-motorsports-park.json",
+      "lat": 33.53324,
+      "lon": -86.61878
+    },
+    {
+      "name": "Bowman Gray Stadium",
+      "file": "bowman-gray-stadium.json",
+      "lat": 36.08265,
+      "lon": -80.22207
+    },
+    {
+      "name": "Brands Hatch",
+      "file": "brands-hatch.json",
+      "lat": 51.35749,
+      "lon": 0.26001
+    },
+    {
+      "name": "Bristol Motor Speedway",
+      "file": "bristol-motor-speedway.json",
+      "lat": 36.51566,
+      "lon": -82.25706
+    },
+    {
+      "name": "Canadian Tire Motorsport Park",
+      "file": "canadian-tire-motorsport-park.json",
+      "lat": 44.04914,
+      "lon": -78.67451
+    },
+    {
+      "name": "Cedar Lake Speedway",
+      "file": "cedar-lake-speedway.json",
+      "lat": 45.19055,
+      "lon": -92.58809
+    },
+    {
+      "name": "Charlotte Motor Speedway",
+      "file": "charlotte-motor-speedway.json",
+      "lat": 35.35186,
+      "lon": -80.68234
+    },
+    {
+      "name": "Chicagoland Speedway",
+      "file": "chicagoland-speedway.json",
+      "lat": 41.47441,
+      "lon": -88.05876
+    },
+    {
+      "name": "Circuit de Barcelona-Catalunya",
+      "file": "circuit-de-barcelona-catalunya.json",
+      "lat": 41.56879,
+      "lon": 2.25744
+    },
+    {
+      "name": "Circuit de Ledenon",
+      "file": "circuit-de-ledenon.json",
+      "lat": 43.92398,
+      "lon": 4.50555
+    },
+    {
+      "name": "Circuit de Spa-Francorchamps",
+      "file": "circuit-de-spa-francorchamps.json",
+      "lat": 50.43693,
+      "lon": 5.97013
+    },
+    {
+      "name": "Circuit Gilles Villeneuve",
+      "file": "circuit-gilles-villeneuve.json",
+      "lat": 45.49865,
+      "lon": -73.52268
+    },
+    {
+      "name": "Circuit of the Americas",
+      "file": "circuit-of-the-americas.json",
+      "lat": 30.13563,
+      "lon": -97.63662
+    },
+    {
+      "name": "Circuit Paul Ricard",
+      "file": "circuit-paul-ricard.json",
+      "lat": 43.2525,
+      "lon": 5.7943
+    },
+    {
+      "name": "Circuit Ricardo Tormo",
+      "file": "circuit-ricardo-tormo.json",
+      "lat": 39.48581,
+      "lon": -0.62864
+    },
+    {
+      "name": "Circuit Zandvoort",
+      "file": "circuit-zandvoort.json",
+      "lat": 52.38947,
+      "lon": 4.54288
+    },
+    {
+      "name": "Circuit Zolder",
+      "file": "circuit-zolder.json",
+      "lat": 50.99024,
+      "lon": 5.25767
+    },
+    {
+      "name": "Circuito de Jerez",
+      "file": "circuito-de-jerez.json",
+      "lat": 36.7078,
+      "lon": -6.03251
+    },
+    {
+      "name": "Circuito de Navarra",
+      "file": "circuito-de-navarra.json",
+      "lat": 42.56118,
+      "lon": -2.16498
+    },
+    {
+      "name": "Darlington Raceway",
+      "file": "darlington-raceway.json",
+      "lat": 34.2951,
+      "lon": -79.90552
+    },
+    {
+      "name": "Daytona International Speedway",
+      "file": "daytona-international-speedway.json",
+      "lat": 29.18401,
+      "lon": -81.07032
+    },
+    {
+      "name": "Donington Park",
+      "file": "donington-park.json",
+      "lat": 52.82835,
+      "lon": -1.37929
+    },
+    {
+      "name": "Dover Motor Speedway",
+      "file": "dover-motor-speedway.json",
+      "lat": 39.18965,
+      "lon": -75.53005
+    },
+    {
+      "name": "Eldora Speedway",
+      "file": "eldora-speedway.json",
+      "lat": 40.319,
+      "lon": -84.6344
+    },
+    {
+      "name": "Fairbury Speedway",
+      "file": "fairbury-speedway.json",
+      "lat": 40.74008,
+      "lon": -88.51414
+    },
+    {
+      "name": "Federated Auto Parts Raceway at I-55",
+      "file": "federated-auto-parts-raceway-at-i-55.json",
+      "lat": 38.26896,
+      "lon": -90.39994
+    },
+    {
+      "name": "Five Flags Speedway",
+      "file": "five-flags-speedway.json",
+      "lat": 30.50291,
+      "lon": -87.30806
+    },
+    {
+      "name": "Fuji Speedway",
+      "file": "fuji-speedway.json",
+      "lat": 35.37148,
+      "lon": 138.93164
+    },
+    {
+      "name": "Hickory Motor Speedway",
+      "file": "hickory-motor-speedway.json",
+      "lat": 35.69582,
+      "lon": -81.26831
+    },
+    {
+      "name": "Hockenheimring",
+      "file": "hockenheimring.json",
+      "lat": 49.3298,
+      "lon": 8.5763
+    },
+    {
+      "name": "Homestead-Miami Speedway",
+      "file": "homestead-miami-speedway.json",
+      "lat": 25.45175,
+      "lon": -80.40943
+    },
+    {
+      "name": "Hungaroring",
+      "file": "hungaroring.json",
+      "lat": 47.58265,
+      "lon": 19.25002
+    },
+    {
+      "name": "Indianapolis Motor Speedway",
+      "file": "indianapolis-motor-speedway.json",
+      "lat": 39.79625,
+      "lon": -86.23482
+    },
+    {
+      "name": "Iowa Speedway",
+      "file": "iowa-speedway.json",
+      "lat": 41.6723,
+      "lon": -93.01244
+    },
+    {
+      "name": "Irwindale Speedway",
+      "file": "irwindale-speedway.json",
+      "lat": 34.10923,
+      "lon": -117.98616
+    },
+    {
+      "name": "Kansas Speedway",
+      "file": "kansas-speedway.json",
+      "lat": 39.11581,
+      "lon": -94.8306
+    },
+    {
+      "name": "Kentucky Speedway",
+      "file": "kentucky-speedway.json",
+      "lat": 38.71108,
+      "lon": -84.91621
+    },
+    {
+      "name": "Kern County Raceway Park",
+      "file": "kern-county-raceway-park.json",
+      "lat": 35.29211,
+      "lon": -119.25645
+    },
+    {
+      "name": "Knockhill Racing Circuit",
+      "file": "knockhill-racing-circuit.json",
+      "lat": 56.1283,
+      "lon": -3.50578
+    },
+    {
+      "name": "Knoxville Raceway",
+      "file": "knoxville-raceway.json",
+      "lat": 41.32649,
+      "lon": -93.11172
+    },
+    {
+      "name": "Kokomo Speedway",
+      "file": "kokomo-speedway.json",
+      "lat": 40.51172,
+      "lon": -86.14366
+    },
+    {
+      "name": "Langley Speedway",
+      "file": "langley-speedway.json",
+      "lat": 37.08729,
+      "lon": -76.38527
+    },
+    {
+      "name": "Lanier National Speedway",
+      "file": "lanier-national-speedway.json",
+      "lat": 34.153,
+      "lon": -83.811
+    },
+    {
+      "name": "Las Vegas Motor Speedway",
+      "file": "las-vegas-motor-speedway.json",
+      "lat": 36.27119,
+      "lon": -115.00942
+    },
+    {
+      "name": "Lernerville Speedway",
+      "file": "lernerville-speedway.json",
+      "lat": 40.73824,
+      "lon": -79.75911
+    },
+    {
+      "name": "Lime Rock Park",
+      "file": "lime-rock-park.json",
+      "lat": 41.92841,
+      "lon": -73.38262
+    },
+    {
+      "name": "Lincoln Speedway",
+      "file": "lincoln-speedway.json",
+      "lat": 39.87081,
+      "lon": -76.99462
+    },
+    {
+      "name": "Lucas Oil Indianapolis Raceway Park",
+      "file": "lucas-oil-indianapolis-raceway-park.json",
+      "lat": 39.81363,
+      "lon": -86.34241
+    },
+    {
+      "name": "Martinsville Speedway",
+      "file": "martinsville-speedway.json",
+      "lat": 36.63536,
+      "lon": -79.8464
+    },
+    {
+      "name": "Michelin Raceway Road Atlanta",
+      "file": "michelin-raceway-road-atlanta.json",
+      "lat": 34.1458,
+      "lon": -83.8113
+    },
+    {
+      "name": "Michigan International Speedway",
+      "file": "michigan-international-speedway.json",
+      "lat": 42.06566,
+      "lon": -84.24221
+    },
+    {
+      "name": "Mid-Ohio Sports Car Course",
+      "file": "mid-ohio-sports-car-course.json",
+      "lat": 40.68901,
+      "lon": -82.63636
+    },
+    {
+      "name": "Misano World Circuit",
+      "file": "misano-world-circuit.json",
+      "lat": 43.96218,
+      "lon": 12.68403
+    },
+    {
+      "name": "Mobility Resort Motegi",
+      "file": "mobility-resort-motegi.json",
+      "lat": 36.53136,
+      "lon": 140.22945
+    },
+    {
+      "name": "Motorsport Arena Oschersleben",
+      "file": "motorsport-arena-oschersleben.json",
+      "lat": 52.02781,
+      "lon": 11.27913
+    },
+    {
+      "name": "Mugello Circuit",
+      "file": "mugello-circuit.json",
+      "lat": 43.99938,
+      "lon": 11.37236
+    },
+    {
+      "name": "Nashville Fairgrounds Speedway",
+      "file": "nashville-fairgrounds-speedway.json",
+      "lat": 36.13077,
+      "lon": -86.76215
+    },
+    {
+      "name": "Nashville Superspeedway",
+      "file": "nashville-superspeedway.json",
+      "lat": 36.04563,
+      "lon": -86.41015
+    },
+    {
+      "name": "New Hampshire Motor Speedway",
+      "file": "new-hampshire-motor-speedway.json",
+      "lat": 43.36558,
+      "lon": -71.45894
+    },
+    {
+      "name": "North Wilkesboro Speedway",
+      "file": "north-wilkesboro-speedway.json",
+      "lat": 36.1428,
+      "lon": -81.07287
+    },
+    {
+      "name": "Nurburgring Grand Prix",
+      "file": "nurburgring-grand-prix.json",
+      "lat": 50.32981,
+      "lon": 6.93922
+    },
+    {
+      "name": "Okayama International Circuit",
+      "file": "okayama-international-circuit.json",
+      "lat": 34.91421,
+      "lon": 134.22025
+    },
+    {
+      "name": "Oulton Park",
+      "file": "oulton-park.json",
+      "lat": 53.1795,
+      "lon": -2.6125
+    },
+    {
+      "name": "Oxford Plains Speedway",
+      "file": "oxford-plains-speedway.json",
+      "lat": 44.1538,
+      "lon": -70.48453
+    },
+    {
+      "name": "Phillip Island Grand Prix Circuit",
+      "file": "phillip-island-grand-prix-circuit.json",
+      "lat": -38.50408,
+      "lon": 145.23455
+    },
+    {
+      "name": "Phoenix Raceway",
+      "file": "phoenix-raceway.json",
+      "lat": 33.37363,
+      "lon": -112.32129
+    },
+    {
+      "name": "Pocono Raceway",
+      "file": "pocono-raceway.json",
+      "lat": 41.05535,
+      "lon": -75.51034
+    },
+    {
+      "name": "Portland International Raceway",
+      "file": "portland-international-raceway.json",
+      "lat": 45.59655,
+      "lon": -122.69657
+    },
+    {
+      "name": "Red Bull Ring",
+      "file": "red-bull-ring.json",
+      "lat": 47.22213,
+      "lon": 14.76432
+    },
+    {
+      "name": "Richmond Raceway",
+      "file": "richmond-raceway.json",
+      "lat": 37.59228,
+      "lon": -77.41934
+    },
+    {
+      "name": "Road America",
+      "file": "road-america.json",
+      "lat": 43.79917,
+      "lon": -87.99232
+    },
+    {
+      "name": "Rockingham Speedway",
+      "file": "rockingham-speedway.json",
+      "lat": 34.97448,
+      "lon": -79.61051
+    },
+    {
+      "name": "Rudskogen Motorsenter",
+      "file": "rudskogen-motorsenter.json",
+      "lat": 59.36764,
+      "lon": 11.26034
+    },
+    {
+      "name": "Sandown Raceway",
+      "file": "sandown-raceway.json",
+      "lat": -37.95035,
+      "lon": 145.1666
+    },
+    {
+      "name": "Sebring International Raceway",
+      "file": "sebring-international-raceway.json",
+      "lat": 27.45349,
+      "lon": -81.3531
+    },
+    {
+      "name": "Silverstone Circuit",
+      "file": "silverstone-circuit.json",
+      "lat": 52.07181,
+      "lon": -1.0143
+    },
+    {
+      "name": "Snetterton Circuit",
+      "file": "snetterton-circuit.json",
+      "lat": 52.4654,
+      "lon": 0.94757
+    },
+    {
+      "name": "Sonoma Raceway",
+      "file": "sonoma-raceway.json",
+      "lat": 38.15943,
+      "lon": -122.45471
+    },
+    {
+      "name": "South Boston Speedway",
+      "file": "south-boston-speedway.json",
+      "lat": 36.70624,
+      "lon": -78.86681
+    },
+    {
+      "name": "Southern National Motorsports Park",
+      "file": "southern-national-motorsports-park.json",
+      "lat": 35.6074,
+      "lon": -78.0525
+    },
+    {
+      "name": "Stafford Motor Speedway",
+      "file": "stafford-motor-speedway.json",
+      "lat": 41.95715,
+      "lon": -72.32177
+    },
+    {
+      "name": "Summit Point Motorsports Park",
+      "file": "summit-point-motorsports-park.json",
+      "lat": 39.23779,
+      "lon": -77.96909
+    },
+    {
+      "name": "Suzuka Circuit",
+      "file": "suzuka-circuit.json",
+      "lat": 34.84361,
+      "lon": 136.53423
+    },
+    {
+      "name": "Talladega Superspeedway",
+      "file": "talladega-superspeedway.json",
+      "lat": 33.56493,
+      "lon": -86.06657
+    },
+    {
+      "name": "Texas Motor Speedway",
+      "file": "texas-motor-speedway.json",
+      "lat": 33.03712,
+      "lon": -97.28163
+    },
+    {
+      "name": "The Milwaukee Mile",
+      "file": "the-milwaukee-mile.json",
+      "lat": 43.02093,
+      "lon": -88.01112
+    },
+    {
+      "name": "Thompson Speedway Motorsports Park",
+      "file": "thompson-speedway-motorsports-park.json",
+      "lat": 41.98212,
+      "lon": -71.82552
+    },
+    {
+      "name": "Thruxton Circuit",
+      "file": "thruxton-circuit.json",
+      "lat": 51.20719,
+      "lon": -1.60853
+    },
+    {
+      "name": "Tsukuba Circuit",
+      "file": "tsukuba-circuit.json",
+      "lat": 36.1506,
+      "lon": 139.92
+    },
+    {
+      "name": "Virginia International Raceway",
+      "file": "virginia-international-raceway.json",
+      "lat": 36.56245,
+      "lon": -79.20635
+    },
+    {
+      "name": "Volusia Speedway Park",
+      "file": "volusia-speedway-park.json",
+      "lat": 29.21458,
+      "lon": -81.34669
+    },
+    {
+      "name": "Watkins Glen International",
+      "file": "watkins-glen-international.json",
+      "lat": 42.33638,
+      "lon": -76.92505
+    },
+    {
+      "name": "WeatherTech Raceway Laguna Seca",
+      "file": "weathertech-raceway-laguna-seca.json",
+      "lat": 36.58441,
+      "lon": -121.75339
+    },
+    {
+      "name": "Weedsport Speedway",
+      "file": "weedsport-speedway.json",
+      "lat": 43.05722,
+      "lon": -76.54664
+    },
+    {
+      "name": "Williams Grove Speedway",
+      "file": "williams-grove-speedway.json",
+      "lat": 40.15561,
+      "lon": -77.03366
+    },
+    {
+      "name": "Winton Motor Raceway",
+      "file": "winton-motor-raceway.json",
+      "lat": -36.51848,
+      "lon": 146.08718
+    },
+    {
+      "name": "World Wide Technology Raceway",
+      "file": "world-wide-technology-raceway.json",
+      "lat": 38.6522,
+      "lon": -90.13589
+    }
+  ]
+}

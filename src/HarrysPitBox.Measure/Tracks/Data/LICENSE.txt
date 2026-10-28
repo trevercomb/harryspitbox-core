@@ -1,0 +1,9 @@
+Track outlines in this folder are extracted from OpenStreetMap.
+
+© OpenStreetMap contributors. This data is made available under the Open Database
+License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+Copyright and licence details: https://www.openstreetmap.org/copyright
+
+The files are a derived database (raceway ways near each track, names and points only),
+built by app/tools/TrackOutlines. Under the ODbL this extract is shared under the same
+licence. The app credits OpenStreetMap wherever an outline is shown.

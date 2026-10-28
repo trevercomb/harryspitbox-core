@@ -1,0 +1,16 @@
+# Build and test on every push and pull request. The tests that need real iRacing telemetry skip here (the .ibt
+# files aren't in the repo); set SETUPCOACH_TELEMETRY to a folder of runs to run them locally.
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test HarrysPitBox.Core.slnx -c Release
