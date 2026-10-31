@@ -24,6 +24,7 @@ public static partial class CarSetup
     static readonly string[] Derived = ["CornerWeight", "NoseWeight", "CrossWeight", "RideHeight"];
     /// <summary>Settings that change the car's static attitude, and readings that move with it.</summary>
     static readonly string[] Attitude = ["SpringPerchOffset", "SpringRate", "BallastForward"];
+    /// <summary>Readings that move with those (by leaf ending: "Preload" covers the ARB and truck-arm preloads).</summary>
     static readonly string[] KnockOn = ["Camber", "Caster", "ToeIn", "TrackBar", "LinkSlack", "Preload"];
     /// <summary>Change how the car feels, not its balance.</summary>
     static readonly string[] FeelOnly = ["SteeringRatio", "SteeringOffset"];
@@ -75,7 +76,7 @@ public static partial class CarSetup
                 rows.Add(new(key, va, vb, Derived.Contains(leaf) ? "derived" : ""));
         }
         if (rows.Any(r => Attitude.Contains(Leaf(r.Key))))
-            rows = [.. rows.Select(r => r.Tag == "" && KnockOn.Contains(Leaf(r.Key)) ? r with { Tag = "knock-on?" } : r)];
+            rows = [.. rows.Select(r => r.Tag == "" && KnockOn.Any(Leaf(r.Key).EndsWith) ? r with { Tag = "knock-on?" } : r)];
         return rows;
     }
 
