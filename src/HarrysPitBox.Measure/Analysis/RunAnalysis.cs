@@ -48,7 +48,10 @@ public sealed partial class RunAnalysis
     /// <summary>… and as a big slide: a spin or a big save.</summary>
     public const double BigSlideDeg = 10.0;
 
-    public static readonly string[] Optional = ["LFtempM", "RFtempM", "LRtempM", "RRtempM", "Lat", "Lon", "Gear", "RPM", "LongAccel", "PlayerTrackSurface"];
+    public static readonly string[] Optional = ["LFtempM", "RFtempM", "LRtempM", "RRtempM", "Lat", "Lon", "Gear", "RPM", "LongAccel", "PlayerTrackSurface",
+        // The tyres over the run (TyreRun): the rest of each tread's surface temperatures, hot pressures, fuel.
+        "LFtempL", "LFtempR", "RFtempL", "RFtempR", "LRtempL", "LRtempR", "RRtempL", "RRtempR",
+        "LFpressure", "RFpressure", "LRpressure", "RRpressure", "FuelLevel"];
     public static readonly Phase[] Phases = [Phase.Entry, Phase.Mid, Phase.Exit];
 
     public string Path { get; }
