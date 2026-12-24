@@ -18,7 +18,7 @@ public enum IbtType { Char = 0, Bool = 1, Int = 2, BitField = 3, Float = 4, Doub
 ///
 /// Layout: a 112-byte irsdk_header (10 ints, 2 pad ints, 4 varBufs of 4 ints), a 32-byte disk
 /// sub-header (start date, start time, end time, lap count, record count), the session YAML
-/// (latin-1), 144-byte variable headers, then the records from varBuf[0].bufOffset.
+/// (latin-1, or UTF-8 with quoted strings since 2027 Season 1), 144-byte variable headers, then the records from varBuf[0].bufOffset.
 /// Same reading as the Python prototype's ibt_dump.read_ibt.
 /// </summary>
 public sealed class IbtFile
@@ -47,7 +47,7 @@ public sealed class IbtFile
         _bufOffset = I(13); // varBuf[0].bufOffset
         int recordCount = BinaryPrimitives.ReadInt32LittleEndian(h[(HeaderSize + 28)..]);
 
-        SessionInfo = CString(h.Slice(sessionOff, sessionLen));
+        SessionInfo = SessionYaml.Decode(h.Slice(sessionOff, sessionLen));
 
         var channels = new Dictionary<string, IbtChannel>(StringComparer.Ordinal);
         for (int i = 0; i < numVars; i++)
@@ -82,7 +82,7 @@ public sealed class IbtFile
         var buf = new byte[sessionLen];
         fs.Seek(sessionOff, SeekOrigin.Begin);
         fs.ReadExactly(buf);
-        return CString(buf);
+        return SessionYaml.Decode(buf);
     }
 
     public bool Has(string channel) => Channels.ContainsKey(channel);

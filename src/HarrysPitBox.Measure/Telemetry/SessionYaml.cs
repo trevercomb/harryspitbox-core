@@ -1,6 +1,10 @@
 // This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was
 // not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+
 namespace SetupCoach.Core.Telemetry;
 
 /// <summary>
@@ -8,8 +12,43 @@ namespace SetupCoach.Core.Telemetry;
 /// a key, and the player's driver entry. Same approach as the Python prototype (yaml_block,
 /// yaml_value, player_car_path).
 /// </summary>
-public static class SessionYaml
+public static partial class SessionYaml
 {
+    static readonly UTF8Encoding StrictUtf8 = new(false, throwOnInvalidBytes: true);
+
+    /// <summary>
+    /// The session info as text, the same whichever way iRacing wrote it. Up to 2026 Season 4 it was latin-1 with plain
+    /// values; since 2027 Season 1 (December 2026) it's UTF-8 with quoted strings, unless app.ini says otherwise. The quotes
+    /// come off here, so everything that reads values sees one form, and runs from before and after compare.
+    /// </summary>
+    public static string Decode(ReadOnlySpan<byte> raw)
+    {
+        int end = raw.IndexOf((byte)0);
+        if (end >= 0) raw = raw[..end];
+        string text;
+        try { text = StrictUtf8.GetString(raw); }
+        catch (DecoderFallbackException) { text = Encoding.Latin1.GetString(raw); }
+        return QuotedValue().Replace(text, m => m.Groups[1].Value +
+            (m.Groups[2].Success ? Unescape(m.Groups[2].Value) : m.Groups[3].Value.Replace("''", "'")));
+    }
+
+    /// <summary>`key: "value"` or `key: 'value'`, the whole value quoted.</summary>
+    [GeneratedRegex(@"^([ \t]*(?:-[ \t]+)?[^\s:""'][^:\n""']*:[ \t]*)(?:""(.*)""|'(.*)')(?=[ \t\r]*$)", RegexOptions.Multiline)]
+    private static partial Regex QuotedValue();
+
+    [GeneratedRegex(@"\\(?:x([0-9A-Fa-f]{2})|u([0-9A-Fa-f]{4})|([""\\/ntr]))")]
+    private static partial Regex Escape();
+
+    /// <summary>YAML's double-quote escapes. A line break or other control character becomes a space, so one value stays on
+    /// one line.</summary>
+    static string Unescape(string s) => Escape().Replace(s, m =>
+    {
+        if (m.Groups[3].Success) return m.Groups[3].Value is "n" or "t" or "r" ? " " : m.Groups[3].Value;
+        var hex = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+        var c = (char)int.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        return char.IsControl(c) ? " " : c.ToString();
+    });
+
     /// <summary>The top-level `key:` block, up to the next top-level key.</summary>
     public static string Block(string yaml, string key)
     {

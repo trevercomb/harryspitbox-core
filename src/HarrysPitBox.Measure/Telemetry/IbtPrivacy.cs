@@ -33,11 +33,14 @@ public static partial class IbtPrivacy
         int count = 0;
         foreach (Match m in Identifying().Matches(yaml))
         {
-            var value = m.Groups[2];
+            int at = m.Groups[2].Index;
+            var value = m.Groups[2].Value;
+            // Since 2027 Season 1 the strings are quoted: the quotes stay, what's between them goes.
+            if (value.Length >= 2 && value[0] is '"' or '\'' && value[^1] == value[0]) (at, value) = (at + 1, value[1..^1]);
             if (value.Length == 0) continue;
             // Same length, so nothing after it moves: digits become 0, anything else x.
-            var filler = value.Value.All(char.IsDigit) ? new string('0', value.Length) : new string('x', value.Length);
-            Latin1.GetBytes(filler, 0, filler.Length, ibt, off + value.Index);
+            var filler = value.All(char.IsDigit) ? new string('0', value.Length) : new string('x', value.Length);
+            Latin1.GetBytes(filler, 0, filler.Length, ibt, off + at);
             count++;
         }
         return count;
