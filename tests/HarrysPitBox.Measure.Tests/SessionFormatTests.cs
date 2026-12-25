@@ -58,6 +58,7 @@ public class SessionFormatTests
         // The driver changed nothing: all that moved is a reading, by 0.1 Nm.
         var moved = Assert.Single(CarSetup.Diff(CarSetup.Flatten(before), CarSetup.Flatten(now)));
         Assert.Equal("Chassis.RightRear.TruckArmPreload", moved.Key);
+        Assert.Empty(CarSetup.Changes(CarSetup.Flatten(before), CarSetup.Flatten(now)));   // so it isn't called a change
         var run = RunAnalysis.Open(PathOf(NewMartinsville));
         Assert.Equal("stockcars2 camaro2019", run.CarPath);
         Assert.False(run.WheelbaseGuessed);
@@ -69,6 +70,14 @@ public class SessionFormatTests
         Assert.All(user.Split(' ', StringSplitOptions.RemoveEmptyEntries), w => Assert.DoesNotContain(w, scrubbed));
         Assert.DoesNotContain(id, scrubbed);
         Assert.Equal("stockcars2 camaro2019", SessionYaml.PlayerCarPath(scrubbed));
+    }
+
+    [Fact]
+    public void ABigPreloadChangeIsStillTheDrivers()
+    {
+        static KeyValuePair<string, string>[] Preload(string v) => [new("Chassis.RightRear.TruckArmPreload", v)];
+        Assert.Empty(CarSetup.Changes(Preload("5.3 Nm"), Preload("5.4 Nm")));
+        Assert.Equal("Truck arm preload 5.3 Nm → 9.0 Nm", Assert.Single(CarSetup.Changes(Preload("5.3 Nm"), Preload("9.0 Nm"))).Text);
     }
 
     [Fact]

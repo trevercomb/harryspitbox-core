@@ -8,7 +8,7 @@ using SetupCoach.Core.Telemetry;
 namespace SetupCoach.Core.Setup;
 
 /// <summary>One setting that differs between two setups. Tag: "" (the driver changed it), "derived"
-/// (the garage calculates it), "knock-on?" (a reading that moves when a perch or spring changes).</summary>
+/// (the garage calculates it), "knock-on?" (a reading that moves when a perch or spring changes, or a preload that drifted).</summary>
 public sealed record SetupDiffRow(string Key, string Before, string After, string Tag);
 
 /// <summary>A change as the driver would say it: "Wedge 52.3% → 51.8%". Rule: the rules.py id it maps to.</summary>
@@ -26,6 +26,9 @@ public static partial class CarSetup
     static readonly string[] Attitude = ["SpringPerchOffset", "SpringRate", "BallastForward"];
     /// <summary>Readings that move with those (by leaf ending: "Preload" covers the ARB and truck-arm preloads).</summary>
     static readonly string[] KnockOn = ["Camber", "Caster", "ToeIn", "TrackBar", "LinkSlack", "Preload"];
+    /// <summary>A preload moving less than this (Nm) between runs is the reading drifting, not the driver: the same setup read
+    /// 5.3 and 5.4 Nm in October and December 2026.</summary>
+    const double PreloadDrift = 0.5;
     /// <summary>Change how the car feels, not its balance.</summary>
     static readonly string[] FeelOnly = ["SteeringRatio", "SteeringOffset"];
 
@@ -77,7 +80,8 @@ public static partial class CarSetup
         }
         if (rows.Any(r => Attitude.Contains(Leaf(r.Key))))
             rows = [.. rows.Select(r => r.Tag == "" && KnockOn.Any(Leaf(r.Key).EndsWith) ? r with { Tag = "knock-on?" } : r)];
-        return rows;
+        return [.. rows.Select(r => r.Tag == "" && Leaf(r.Key).EndsWith("Preload", StringComparison.Ordinal)
+            && Math.Abs(Number(r.After) - Number(r.Before)) < PreloadDrift ? r with { Tag = "knock-on?" } : r)];
     }
 
     /// <summary>What the driver changed, in their terms: a perch change shown as the wedge it made.</summary>
