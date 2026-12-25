@@ -18,8 +18,9 @@ public static partial class SessionYaml
 
     /// <summary>
     /// The session info as text, the same whichever way iRacing wrote it. Up to 2026 Season 4 it was latin-1 with plain
-    /// values; since 2027 Season 1 (December 2026) it's UTF-8 with quoted strings, unless app.ini says otherwise. The quotes
-    /// come off here, so everything that reads values sees one form, and runs from before and after compare.
+    /// values; since 2027 Season 1 (December 2026) it's UTF-8, with quotes around names (car, track, driver) and angles in the
+    /// setup as "+4.5°", not "+4.5 deg", unless app.ini says otherwise. Both are put back to the older form here, so
+    /// everything that reads values sees one form, and runs from before and after compare.
     /// </summary>
     public static string Decode(ReadOnlySpan<byte> raw)
     {
@@ -28,9 +29,14 @@ public static partial class SessionYaml
         string text;
         try { text = StrictUtf8.GetString(raw); }
         catch (DecoderFallbackException) { text = Encoding.Latin1.GetString(raw); }
-        return QuotedValue().Replace(text, m => m.Groups[1].Value +
+        text = QuotedValue().Replace(text, m => m.Groups[1].Value +
             (m.Groups[2].Success ? Unescape(m.Groups[2].Value) : m.Groups[3].Value.Replace("''", "'")));
+        return DegreeSign().Replace(text, " deg");
     }
+
+    /// <summary>The sign after a number, as in "+4.5°" (not "20°C").</summary>
+    [GeneratedRegex(@"(?<=\d)°(?!\w)")]
+    private static partial Regex DegreeSign();
 
     /// <summary>`key: "value"` or `key: 'value'`, the whole value quoted.</summary>
     [GeneratedRegex(@"^([ \t]*(?:-[ \t]+)?[^\s:""'][^:\n""']*:[ \t]*)(?:""(.*)""|'(.*)')(?=[ \t\r]*$)", RegexOptions.Multiline)]
